@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>PDF Creator</title>
+    <style>
+        body { font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+               font-size: 21px;
+               background-color: lightblue;
+               color: #333;
+               padding-left: 45px;
+              }
+      </style>
+  </head>
+  <body>
+   <h1>PDF Creator</h1>
+   <p>&nbsp;</p>
+   <p>Create <a href="{% url 'pdf_template' %}">PDF</a>  with xhtml2pdf from
+     <a href="{% url 'html_template' %}">HTML template</a></p>
+  </body>
+</html>
