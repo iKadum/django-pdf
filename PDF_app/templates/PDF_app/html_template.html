@@ -66,7 +66,7 @@
 <body>
 <div id="content">
     <p style="font-size: 45px;"><b>PDF TEST no. {{ number }}</b></p>
-    <p>___________________________________________________________________________________________________________</p>
+    <hr>
     <p style="font-size: 21px;" align="right">{{ city }}, {{ date }}</p>
     <p>šđčćž ŠĐČĆŽ</p>
     <p><b>bold šđčćž ŠĐČĆŽ</b></p>
@@ -80,7 +80,10 @@
     <p>&nbsp;</p>
     <p>&nbsp;</p>
     <p>&nbsp;</p>
-    <p>___________________________________________________________________________________________________________</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <p>&nbsp;</p>
+    <hr>
     <table style="font-size: 15px; width: 100%">
         <tr>
             <th style="width: 80%" align="right">ITEM 1:</th>
@@ -95,9 +98,8 @@
             <td align="right">{{ price3 }}</td>
         </tr>
     </table>
-    <p>___________________________________________________________________________________________________________</p>
+    <hr>
     <p style="font-size: 30px; padding-top: -30px" align="right">TOTAL: <b>{{ total }} EUR</b></p>
-    <p>&nbsp;</p>
     <p>&nbsp;</p>
     <p style="font-size: 9px;">&nbsp;</p>
     <p style="font-size: 9px;">This PDF TEST document was generated with python-django from an HTML template by <b>{{ name }}</b>.</p>
