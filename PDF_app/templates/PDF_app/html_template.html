@@ -9,13 +9,22 @@
     <title>{{ title }} - {{ number }}</title>
     <style>
     @page {
-        size: a4 portrait;
+        size: A4 portrait;
         background-image: url("{{ static_path }}/img/watermark.pdf");
+
+        /* Content Frame */
         @frame content_frame {
             margin: 1cm;
-            width: 512pt;
-            height: 692pt;
-          /*  -pdf-frame-border: 1;    for debugging the layout */
+          /*   -pdf-frame-border: 1;   for debugging the layout */
+        }
+
+        /* Static Footer Frame */
+        @frame footer_frame {
+            -pdf-frame-content: footer_content;
+             top: 810pt;
+             height: 18pt;
+             margin: 0 1cm;
+            /*   -pdf-frame-border: 1;   for debugging the layout */
         }
     }
 
@@ -70,9 +79,14 @@
     </style>
 </head>
 <body>
+<!-- Content for Static Frame 'footer_frame' -->
+<div id="footer_content" class="print" align="right">
+    page <pdf:pagenumber> of <pdf:pagecount>
+</div>
+
 <div id="content">
     {% autoescape off %}
-    <p style="font-size: 45px;"><b>{{ header }} no. {{ number }}</b></p>
+    <p style="font-size: 45px; margin-bottom: 0;"><b>{{ header }} no. {{ number }}</b></p>
     <hr>
     <p style="font-size: 21px;" align="right">{{ city }}, {{ date }}</p>
     <p>&nbsp;</p>
@@ -106,10 +120,11 @@
         </tr>
     </table>
     <hr>
-    <p style="font-size: 30px; padding-top: -30px" align="right">TOTAL: <b>{{ total }} EUR</b></p>
+    <p style="font-size: 30px; padding-top: -15px" align="right">TOTAL: <b>{{ total }} EUR</b></p>
     <p>&nbsp;</p>
     <p style="font-size: 9px;">&nbsp;</p>
     <p style="font-size: 9px;">This PDF TEST document was generated with python-django from an HTML template by <b>{{ name }}</b>.</p>
+    <hr>
 {% endautoescape %}
 </div>
 </body>
