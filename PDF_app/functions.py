@@ -29,17 +29,19 @@ def render_html_from_template(template_path):
     price3 = random.randint(1, 100000)
     total = price1 + price2 + price3
 
-    # get absolute path to the font folder (xhtml2pdf can not find django static folder)
-    font_path = os.path.join(settings.STATIC_ROOT, "fonts")
-    font_path = font_path.replace("\\", "/")  # for windows compatibility (your pc)
+    # # get absolute path to the font folder (xhtml2pdf can not find django static folder)
+    # font_path = os.path.join(settings.STATIC_ROOT, "fonts")
+    # font_path = font_path.replace("\\", "/")  # for windows compatibility (your pc)
 
-    img_path = os.path.join(settings.STATIC_ROOT, "img")
+    # get absolute path to the static folder (xhtml2pdf can not find django static folder)
+    static_path = os.path.abspath(settings.STATIC_ROOT)
+    static_path = static_path.replace("\\", "/")  # for windows compatibility (your pc)
 
     # data imported from data.py
     context = {
         "number": number,
-        "font_path": font_path,
-        "img_path": img_path,
+        # "font_path": font_path,
+        "static_path": static_path,
         "date": date,
         "name": name,
         "title": title,
