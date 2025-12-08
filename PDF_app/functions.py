@@ -10,6 +10,8 @@ from django.conf import settings
 from xhtml2pdf import pisa
 from xhtml2pdf.files import pisaFileObject
 
+from .data import *
+
 
 # get the current date
 def get_date():
@@ -19,17 +21,13 @@ def get_date():
 
 
 # render html from dynamic template
-def get_html_from_template(template_path):
-    # get some data for testing
+def render_html_from_template(template_path):
+    date = get_date()
     number = random.randint(100, 1000)  # document no.
     price1 = random.randint(1, 100000)  # price in cents
     price2 = random.randint(1, 100000)
     price3 = random.randint(1, 100000)
     total = price1 + price2 + price3
-    title = "PDF Document"
-    name = "Igor Kadum"
-    city = "München"  # testing german letters
-    date = get_date()
 
     # get absolute path to the font folder (xhtml2pdf can not find django static folder)
     font_path = os.path.join(settings.STATIC_ROOT, "fonts")
@@ -37,6 +35,7 @@ def get_html_from_template(template_path):
 
     img_path = os.path.join(settings.STATIC_ROOT, "img")
 
+    # data imported from data.py
     context = {
         "number": number,
         "font_path": font_path,
@@ -45,10 +44,28 @@ def get_html_from_template(template_path):
         "name": name,
         "title": title,
         "city": city,
-        "price1": str(price1/100),  # convert cents to euros
-        "price2": str(price2/100),
-        "price3": str(price3/100),
-        "total": str(total/100),
+        "header": header,
+        "text1": text1,
+        "text2": text2,
+        "text3": text3,
+        "text4": text4,
+        "text5": text5,
+        "text6": text6,
+        "text7": text7,
+        "text8": text8,
+        "text9": text9,
+        "text10": text10,
+        "text11": text11,
+        "text12": text12,
+        "text13": text13,
+        "text14": text14,
+        "item1": item1,
+        "item2": item2,
+        "item3": item3,
+        "price1": str(price1 / 100),  # convert cents to euros
+        "price2": str(price2 / 100),
+        "price3": str(price3 / 100),
+        "total": str(total / 100),
     }
 
     template = get_template(template_path)

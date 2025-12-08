@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>{{ title }}</title>
+    <title>{{ title }} - {{ number }}</title>
     <style>
     @page {
         size: A4 portrait;
@@ -65,36 +65,37 @@
 </head>
 <body>
 <div id="content">
-    <p style="font-size: 45px;"><b>PDF TEST no. {{ number }}</b></p>
+    {% autoescape off %}
+    <p style="font-size: 45px;"><b>{{ header }} no. {{ number }}</b></p>
     <hr>
     <p style="font-size: 21px;" align="right">{{ city }}, {{ date }}</p>
-    <p>šđčćž ŠĐČĆŽ</p>
-    <p><b>bold šđčćž ŠĐČĆŽ</b></p>
-    <p><i>italic šđčćž ŠĐČĆŽ</i></p>
-    <p><b><i>bold italic šđčćž ŠĐČĆŽ</i></b></p>
     <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p align="left">LEFT šđčćž ŠĐČĆŽ</p>
-    <p align="center">CENTER šđčćž ŠĐČĆŽ</p>
-    <p align="right">RIGHT šđčćž ŠĐČĆŽ</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
-    <p>&nbsp;</p>
+    <p>{% if text1 %}{{ text1 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text2 %}{{ text2 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text3 %}{{ text3 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text4 %}{{ text4 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text5 %}{{ text5 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text6 %}{{ text6 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text7 %}{{ text7 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text8 %}{{ text8 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text9 %}{{ text9 }}{% else %}&nbsp;{% endif %}</p>
+    <p align="center">{% if text10 %}{{ text10 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text11 %}{{ text11 }}{% else %}&nbsp;{% endif %}</p>
+    <p align="right">{% if text12 %}{{ text12 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text13 %}{{ text13 }}{% else %}&nbsp;{% endif %}</p>
+    <p>{% if text14 %}{{ text14 }}{% else %}&nbsp;{% endif %}</p>
     <hr>
     <table style="font-size: 15px; width: 100%">
         <tr>
-            <th style="width: 80%" align="right">ITEM 1:</th>
-            <td style="width: 20%" align="right">{{ price1 }}</td>
+            <td style="width: 85%" align="right">{{ item1 }}:</td>
+            <td style="width: 15%" align="right">{{ price1 }}</td>
         </tr>
         <tr>
-            <th align="right">ITEM 2:</th>
+            <td align="right">{{ item2 }}:</td>
             <td align="right">{{ price2 }}</td>
         </tr>
         <tr>
-            <th align="right">ITEM 3:</th>
+            <td align="right">{{ item3 }}:</td>
             <td align="right">{{ price3 }}</td>
         </tr>
     </table>
@@ -103,6 +104,7 @@
     <p>&nbsp;</p>
     <p style="font-size: 9px;">&nbsp;</p>
     <p style="font-size: 9px;">This PDF TEST document was generated with python-django from an HTML template by <b>{{ name }}</b>.</p>
+{% endautoescape %}
 </div>
 </body>
 </html>

@@ -1,0 +1,23 @@
+# get some data for testing
+title = "PDF Document"
+name = "Igor Kadum"
+city = "Rijeka"  # testing german letters
+header = "PDF TEST"
+text1 = """! " # $ % & ' ( ) * + , - . / 0 1 2 3 4 5 6 7 8 9 : ; < = > ? @  [ \ ] ^ _ ` { | } ~  ¡ ¢ £ ¤ ¥ ¦ § €"""
+text2 = "A B C D E F G H I J K L M N O P Q R S T U V W X Y Z a b c d e f g h i j k l m n o p q r s t u v w x y z"
+text3 = "À Á Â Ã Ä Å Æ Ç È É Ê Ë Ì Í Î Ï Ð Ñ Ò Ó Ô Õ Ö Ø Ù Ú Û Ü Ý Þ ß "
+text4 = "à á â ã ä å æ ç è é ê ë ì í î ï ð ñ ò ó ô õ ö ø ù ú û ü ý þ ÿ"
+text5 = "Ć Ĉ Ċ Č Đ Ē Ĕ Ė Ę Ś Ŝ Ş Š Ź Ż Ž ć ĉ ċ č đ ē ĕ ė ę ś ŝ ş š ź ż ž"
+text6 = ""
+text7 = "normal <b>bold</b> <i>italic</i> <b><i>bold italic</i></b>"
+text8 = ""
+text9 = ""
+text10 = "CENTER"
+text11 = ""
+text12 = "RIGHT"
+text13 = ""
+text14 = ""
+item1 = "Item 1"
+item2 = "Item 2"
+item3 = "Item 3"
+
